@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>SNLYX Optimization</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #101820, #000);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  width: 360px;
+  padding: 25px;
+  border-radius: 18px;
+  background: #0a0f14;
+  box-shadow:
+    0 0 20px #00ff8855,
+    0 0 40px #00ff8822;
+  text-align: center;
+  animation: fade 0.5s ease;
+}
+
+h2 {
+  color: #00ff88;
+  margin-bottom: 10px;
+}
+
+#status {
+  color: #c9fbe5;
+  font-size: 18px;
+  margin-top: 15px;
+}
+
+.progress {
+  margin-top: 20px;
+  width: 100%;
+  height: 8px;
+  background: #0f1a20;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ff88, #00ffaa);
+  transition: width 0.6s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>⚡ SNLYX</h2>
+  <div id="status">Aguardando otimização...</div>
+
+  <div class="progress">
+    <span id="bar"></span>
+  </div>
+</div>
+
+<script>
+const status = document.getElementById("status")
+const bar = document.getElementById("bar")
+
+// Estado 1
+setTimeout(() => {
+  status.innerText = "Aguardando otimização..."
+  bar.style.width = "10%"
+}, 300)
+
+// Estado 2
+setTimeout(() => {
+  status.innerText = "Otimizando sistema..."
+  bar.style.width = "55%"
+}, 1500)
+
+// Estado 3
+setTimeout(() => {
+  status.innerText = "Finalizando ajustes..."
+  bar.style.width = "85%"
+}, 2800)
+
+// Estado 4
+setTimeout(() => {
+  status.innerText = "✅ Otimização completa!"
+  bar.style.width = "100%"
+}, 4000)
+
+// Fecha sozinho
+setTimeout(() => {
+  window.close()
+}, 5500)
+</script>
+
+</body>
+</html>

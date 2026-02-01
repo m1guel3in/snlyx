@@ -1,0 +1,28 @@
+{
+  "name": "snlyx-app",
+  "version": "1.0.0",
+  "description": "SNLYX Optimization",
+  "main": "main.js",
+  "author": "SNLYX",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^26.7.0"
+  },
+  "build": {
+    "appId": "com.snlyx.optimizer",
+    "productName": "SNLYX Optimization",
+    "win": {
+      "icon": "icon.png",
+      "target": "nsis"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.2",
+    "@capacitor/cli": "^8.0.2",
+    "@capacitor/core": "^8.0.2"
+  }
+}
